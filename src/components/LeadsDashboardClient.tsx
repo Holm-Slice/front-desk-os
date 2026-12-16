@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   Phone,
   Clock,
@@ -13,8 +14,10 @@ import {
   ExternalLink,
   SlidersHorizontal,
   Mail,
+  LogOut,
 } from "lucide-react";
 import { Agent, Lead, LeadStatus } from "@/types/database";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import LeadTriageDrawer from "./LeadTriageDrawer";
 import OnboardProspectModal from "./dashboard/OnboardingProspectModal";
 import AgentProfileDrawer from "./dashboard/AgentProfileDrawer";
@@ -26,6 +29,7 @@ interface Props {
 }
 
 export default function LeadsDashboardClient({ initialLeads, agents }: Props) {
+  const router = useRouter();
   const [leads, setLeads] = useState<Lead[]>(initialLeads);
   const [agentList, setAgentList] = useState<Agent[]>(agents);
   const [selectedAgentId, setSelectedAgentId] = useState<string>("all");
@@ -36,6 +40,13 @@ export default function LeadsDashboardClient({ initialLeads, agents }: Props) {
   const [activeLead, setActiveLead] = useState<Lead | null>(null);
   const [editingAgent, setEditingAgent] = useState<Agent | null>(null);
   const [pitchingAgent, setPitchingAgent] = useState<Agent | null>(null);
+
+  async function handleSignOut() {
+    const supabase = createSupabaseBrowserClient();
+    await supabase.auth.signOut();
+    router.push("/login");
+    router.refresh();
+  }
 
   const agentMap = new Map(agentList.map((a) => [a.id, a]));
   const selectedAgent =
@@ -89,7 +100,7 @@ export default function LeadsDashboardClient({ initialLeads, agents }: Props) {
             </h1>
           </div>
 
-          {/* Business Selector + Edit Profile + Pitch Email + Onboard Modal Trigger */}
+          {/* Business Selector + Edit Profile + Pitch Email + Onboard Modal Trigger + Sign Out */}
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="flex items-center gap-2">
               <Building2 className="h-4 w-4 text-slate-400" />
@@ -143,6 +154,16 @@ export default function LeadsDashboardClient({ initialLeads, agents }: Props) {
             )}
 
             <OnboardProspectModal />
+
+            <button
+              type="button"
+              onClick={handleSignOut}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition cursor-pointer"
+              title="Sign out"
+            >
+              <LogOut className="h-3.5 w-3.5 text-slate-500" />
+              <span>Sign Out</span>
+            </button>
           </div>
         </div>
       </header>

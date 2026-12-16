@@ -468,9 +468,12 @@ export default function IntakePortalClient({ agent }: { agent: Agent }) {
                             ? "Select a service (required)..."
                             : "Select service..."}
                         </option>
-                        {services.map((s) => (
-                          <option key={s.name} value={s.name}>
-                            {s.name} {s.price ? `(${s.price})` : ""}
+                        {services.map((s, idx) => (
+                          <option
+                            key={`${s.name || "service"}-${idx}`}
+                            value={s.name}
+                          >
+                            {s.name} {s.price ? `($${s.price})` : ""}
                           </option>
                         ))}
                       </select>

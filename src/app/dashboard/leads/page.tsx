@@ -1,11 +1,24 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { supabaseAdmin } from "@/lib/supabase/server";
+import { redirect } from "next/navigation";
+import {
+  supabaseAdmin,
+  createSupabaseServerClient,
+} from "@/lib/supabase/server";
 import { Agent, Lead } from "@/types/database";
 import LeadsDashboardClient from "@/components/LeadsDashboardClient";
 
 async function LeadsDataLoader() {
   await connection();
+
+  const supabase = await createSupabaseServerClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    redirect("/login");
+  }
 
   const [{ data: leads }, { data: agents }] = await Promise.all([
     supabaseAdmin
