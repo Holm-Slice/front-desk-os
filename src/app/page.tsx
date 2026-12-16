@@ -5,13 +5,13 @@ import {
   CheckCircle2,
   Phone,
   Building2,
-  SlidersHorizontal,
+  Lock,
 } from "lucide-react";
 
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col justify-between">
-      {/* Top Bar — matches LeadsDashboardClient header */}
+      {/* Top Bar */}
       <header className="border-b border-slate-200 bg-white px-6 py-5">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -25,7 +25,7 @@ export default function HomePage() {
 
           <div className="flex flex-wrap items-center gap-2.5">
             <Link
-              href="/intake/715"
+              href="/intake/kc-health-solutions"
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition"
             >
               <span>Live Intake Demo</span>
@@ -33,11 +33,11 @@ export default function HomePage() {
             </Link>
 
             <Link
-              href="/dashboard/leads"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-100 transition"
+              href="/login"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 transition"
             >
-              <span>Triage Queue</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              <Lock className="h-3.5 w-3.5" />
+              <span>Operator Sign In</span>
             </Link>
           </div>
         </div>
@@ -55,15 +55,15 @@ export default function HomePage() {
               Never lose a client because you are busy working.
             </h1>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
-              Front Desk OS gives salons, studios, clinics, and hospitality
-              teams a branded mobile intake portal for missed calls, nights, and
+              Front Desk OS gives salons, studios, clinics, and hospitality teams
+              a branded mobile intake portal for missed calls, nights, and
               weekends—turning raw inquiries into structured follow-up briefs
               for your morning staff.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
-                href="/intake/715"
+                href="/intake/kc-health-solutions"
                 className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 transition"
               >
                 <span>Open Live Client Portal</span>
@@ -71,10 +71,11 @@ export default function HomePage() {
               </Link>
 
               <Link
-                href="/dashboard/leads"
+                href="/login"
                 className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition"
               >
-                <span>View Staff Triage Queue</span>
+                <Lock className="h-3.5 w-3.5 text-slate-500" />
+                <span>Sign In to Dashboard</span>
               </Link>
             </div>
           </div>
@@ -126,8 +127,8 @@ export default function HomePage() {
               Built to Support Your Team
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              Eliminates voicemail tag and weekend backlog—giving your front
-              desk clear next-step scripts instead of cold callbacks.
+              Reduces voicemail tag and weekend backlog—giving your front desk
+              clear next-step scripts instead of cold callbacks.
             </p>
           </div>
         </section>
@@ -137,16 +138,16 @@ export default function HomePage() {
           <div className="flex items-center gap-2.5 text-sm text-slate-600">
             <Phone className="h-4 w-4 text-indigo-600 shrink-0" />
             <span>
-              Want to see how a business configures its services, tone, and
-              intake link?
+              Already have an operator account? Sign in to review your triage
+              queue and business profiles.
             </span>
           </div>
           <Link
-            href="/dashboard/leads"
+            href="/login"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-700"
           >
-            <SlidersHorizontal className="h-3.5 w-3.5" />
-            <span>Explore Business Profiles & Triage</span>
+            <Lock className="h-3.5 w-3.5" />
+            <span>Operator Login</span>
           </Link>
         </section>
       </main>
